@@ -1,13 +1,108 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+package ro.ctamas.biblioteca.main;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+import ro.ctamas.biblioteca.model.*;
+import ro.ctamas.biblioteca.service.LibraryService;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        LibraryService service = new LibraryService();
+        Scanner scanner = new Scanner(System.in);
+
+        service.addBook(new Book(1, "Java Basics", "Popescu"));
+        service.addBook(new Book(2, "OOP Guide", "Ionescu"));
+
+        service.addUser(new Student(1, "Ana", "A1"));
+        service.addUser(new Librarian(2, "Admin"));
+
+        int option;
+
+        do {
+            System.out.println("\n--- MENU ---");
+            System.out.println("1. Add book");
+            System.out.println("2. Show books");
+            System.out.println("3. Sort books");
+            System.out.println("4. Find book");
+            System.out.println("5. Add user");
+            System.out.println("6. Loan book");
+            System.out.println("7. Return book");
+            System.out.println("8. Show loans");
+            System.out.println("0. Exit");
+
+            option = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (option) {
+                case 1:
+                    System.out.print("Id: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Title: ");
+                    String title = scanner.nextLine();
+
+                    System.out.print("Author: ");
+                    String author = scanner.nextLine();
+
+                    service.addBook(new Book(id, title, author));
+                    break;
+
+                case 2:
+                    service.showBooks();
+                    break;
+
+                case 3:
+                    service.sortBooksByTitle();
+                    System.out.println("Sorted");
+                    break;
+
+                case 4:
+                    System.out.print("Title: ");
+                    String t = scanner.nextLine();
+                    service.findBookByTitle(t);
+                    break;
+
+                case 5:
+                    System.out.print("Id: ");
+                    int uid = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Name: ");
+                    String name = scanner.nextLine();
+
+                    service.addUser(new Student(uid, name, "A1"));
+                    break;
+
+                case 6:
+                    System.out.print("Book id: ");
+                    int bid = scanner.nextInt();
+
+                    System.out.print("User id: ");
+                    int usid = scanner.nextInt();
+
+                    service.loanBook(bid, usid);
+                    break;
+
+                case 7:
+                    System.out.print("Book id: ");
+                    int rid = scanner.nextInt();
+                    service.returnBook(rid);
+                    break;
+
+                case 8:
+                    service.showLoans();
+                    break;
+
+                case 0:
+                    System.out.println("Exit");
+                    break;
+
+                default:
+                    System.out.println("Invalid option");
+            }
+
+        } while (option != 0);
     }
 }
