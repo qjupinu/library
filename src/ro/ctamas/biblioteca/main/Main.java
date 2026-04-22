@@ -11,8 +11,8 @@ public class Main {
         LibraryService service = new LibraryService();
         Scanner scanner = new Scanner(System.in);
 
-        service.addBook(new Book(1, "Java Basics", "Popescu"));
-        service.addBook(new Book(2, "OOP Guide", "Ionescu"));
+        service.addBook(new Book(1, "The First Book", "Geani"));
+        service.addBook(new Book(2, "Second Book", "Fane"));
 
         service.addUser(new Student(1, "Ana", "A1"));
         service.addUser(new Librarian(2, "Admin"));
